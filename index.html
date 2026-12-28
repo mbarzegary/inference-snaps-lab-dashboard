@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inference snaps lab dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Inference snaps lab dashboard</h1>
+    <nav id="tabs" hidden>
+      <button type="button" data-tab="runs" class="active">Runs</button>
+      <button type="button" data-tab="summaries">Summaries</button>
+      <button type="button" id="forget">Forget token</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="login">
+      <p>Reads the <code>results</code> branch of the lab tests repository with a read-only token. The token stays in this
+        browser tab only and is gone when the tab closes or the page reloads.</p>
+      <form id="login-form" autocomplete="off">
+        <label>Repository
+          <input id="repo" type="text" placeholder="owner/inference-snaps-lab-tests" required spellcheck="false">
+        </label>
+        <label>Token (<code>lab-dashboard-read</code>)
+          <input id="token" type="password" required autocomplete="off" spellcheck="false">
+        </label>
+        <button type="submit">Load results</button>
+      </form>
+      <p id="login-error" class="error" role="alert"></p>
+    </section>
+
+    <section id="view-runs" hidden>
+      <form id="filters">
+        <label>Snap <select id="f-snap"></select></label>
+        <label>Machine <select id="f-machine"></select></label>
+        <label>Engine <select id="f-engine"></select></label>
+        <label>Outcome <select id="f-outcome"></select></label>
+        <label>From <input id="f-from" type="date"></label>
+        <label>To <input id="f-to" type="date"></label>
+        <button type="button" id="f-reset">Reset</button>
+      </form>
+      <p id="count"></p>
+      <div class="scroll">
+        <table id="runs">
+          <thead>
+            <tr><th>Date (UTC)</th><th>Snap</th><th>Machine</th><th>Engines</th><th>Outcome</th>
+              <th>Errors</th><th>Warnings</th><th>Issues</th><th>Time</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <article id="detail" hidden></article>
+    </section>
+
+    <section id="view-summaries" hidden>
+      <p id="summaries-note"></p>
+      <ul id="summaries-list"></ul>
+      <pre id="summary-text" hidden></pre>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
