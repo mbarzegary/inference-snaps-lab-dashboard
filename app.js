@@ -279,10 +279,58 @@ async function loadSummaries() {
 async function openSummary(file) {
   const box = $("summary-text");
   box.hidden = false;
-  box.textContent = "Loading...";
+  box.replaceChildren(el("p", "Loading..."));
   try {
-    box.textContent = await fetchFile(file);
+    box.replaceChildren(renderMarkdown(await fetchFile(file)));
   } catch (error) {
-    box.textContent = error.message;
+    box.replaceChildren(el("p", error.message, "error"));
   }
+}
+
+// Renders only what scripts/summary.py writes: ## and ### headings, tables, "- " lists,
+// paragraphs, **bold** and `code`. Every piece of text goes in with textContent, so nothing
+// from the results is ever read as HTML.
+function inline(parent, text) {
+  for (const part of text.split(/(\*\*[^*]+\*\*|`[^`]+`)/)) {
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) parent.append(el("strong", part.slice(2, -2)));
+    else if (part.startsWith("`") && part.endsWith("`") && part.length > 2) parent.append(el("code", part.slice(1, -1)));
+    else if (part) parent.append(part);
+  }
+  return parent;
+}
+
+function tableCells(line) {
+  return line.trim().replace(/^\||\|$/g, "").split(/(?<!\\)\|/).map((c) => c.trim().replace(/\\\|/g, "|"));
+}
+
+function renderMarkdown(text) {
+  const out = document.createDocumentFragment();
+  const lines = text.split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const heading = /^(#{2,3}) (.*)$/.exec(line);
+    if (heading) {
+      out.append(inline(el(heading[1].length === 2 ? "h2" : "h3"), heading[2]));
+    } else if (line.startsWith("|")) {
+      const table = document.createElement("table");
+      let first = true;
+      for (; i < lines.length && lines[i].startsWith("|"); i++) {
+        if (/^\|[\s:|-]+\|$/.test(lines[i])) continue;
+        const row = document.createElement("tr");
+        for (const cell of tableCells(lines[i])) row.append(inline(el(first ? "th" : "td"), cell));
+        table.append(row);
+        first = false;
+      }
+      i--;
+      out.append(table);
+    } else if (line.startsWith("- ")) {
+      const list = document.createElement("ul");
+      for (; i < lines.length && lines[i].startsWith("- "); i++) list.append(inline(el("li"), lines[i].slice(2)));
+      i--;
+      out.append(list);
+    } else if (line.trim()) {
+      out.append(inline(el("p"), line));
+    }
+  }
+  return out;
 }

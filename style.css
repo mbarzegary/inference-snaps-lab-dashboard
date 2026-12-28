@@ -14,6 +14,8 @@ th, td { border-bottom: 1px solid #8884; padding: .3rem .5rem; text-align: left;
 tbody tr { cursor: pointer; }
 tbody tr:hover, tbody tr.open { background: #8882; }
 td.num { text-align: right; }
+#summary-text { border: 1px solid #8886; border-radius: 4px; padding: 0 1rem 1rem; }
+#summary-text table { width: auto; margin-bottom: 1rem; }
 .pass { color: #1a7f37; }
 .fail { color: #c00; font-weight: bold; }
 .infrastructure_error, .unsuitable, .agent_error { color: #9a6700; }
