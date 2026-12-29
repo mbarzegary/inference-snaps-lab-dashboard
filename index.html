@@ -23,10 +23,10 @@
       <p>Reads the <code>results</code> branch of the lab tests repository with a read-only token. The token stays in this
         browser tab only and is gone when the tab closes or the page reloads.</p>
       <form id="login-form" autocomplete="off">
-        <label>Repository
+        <label><span>Repository</span>
           <input id="repo" type="text" placeholder="owner/inference-snaps-lab-tests" required spellcheck="false">
         </label>
-        <label>Token (<code>lab-dashboard-read</code>)
+        <label><span>Token (<code>lab-dashboard-read</code>)</span>
           <input id="token" type="password" required autocomplete="off" spellcheck="false">
         </label>
         <button type="submit">Load results</button>
