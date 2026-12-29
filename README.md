@@ -9,6 +9,12 @@ when a run is opened) and `summaries/...` (written by the "Summary" workflow).
 
 ## Run it
 
+Hosted: <https://mbarzegary.github.io/inference-snaps-lab-dashboard/> (GitHub Pages from `main`).
+This repository is public on purpose: it holds only the page code, no results and no
+secrets. The page shows nothing without a token, and the token never leaves the tab.
+
+Locally:
+
 ```bash
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
